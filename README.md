@@ -59,6 +59,8 @@ The project is **open to everyone**. A new conversion, a new theme, a bug fix, a
 | **Pages to JPG** | PDF | one page: `name.jpg`, several pages: a `name_sayfalar\` folder |
 | **Compress PDF** | PDF (especially scanned or photo-heavy documents) | `name_kucuk.pdf` (images reduced to 120 dpi, text untouched) |
 | **Merge PDFs** | Several PDFs (sorted by name) | `Birlesik.pdf` |
+| **Protect PDF** | PDF | `name_sifreli.pdf` (asks for a password, needed to open it) |
+| **Remove PDF password** | PDF | `name_sifresiz.pdf` (asks for the password, saves an unlocked copy) |
 | **Make ZIP** | Any supported file (several files become one ZIP) | one file: `name.zip`, several: `FolderName.zip` |
 | **Extract ZIP** | ZIP | a `name\` folder |
 
@@ -229,7 +231,7 @@ We'd like this to be a **community project**. You don't have to be a programmer:
 - [ ] A settings window (currently `ayarlar.json`)
 - [ ] Video trimming / compression
 - [ ] Batch renaming of photos (by date)
-- [ ] Add / remove PDF passwords
+- [x] Add / remove PDF passwords
 - [ ] Extract RAR / 7z
 - [ ] A single-file package that doesn't need Python (PyInstaller)
 - [ ] A digitally signed installer

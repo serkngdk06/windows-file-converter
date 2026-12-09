@@ -59,6 +59,8 @@ Proje **geliştirilmeye açıktır**. Yeni bir dönüşüm, yeni bir tema, hata 
 | **Sayfaları JPG yap** | PDF | tek sayfa: `isim.jpg`, çok sayfa: `isim_sayfalar\` klasörü |
 | **PDF'i sıkıştır** | PDF (özellikle taranmış ya da fotoğraflı belgeler) | `isim_kucuk.pdf` (resimler 120 dpi'ye indirilir, yazılar aynen kalır) |
 | **PDF'leri birleştir** | Birden fazla PDF (ada göre sıralı) | `Birlesik.pdf` |
+| **PDF'e şifre koy** | PDF | `isim_sifreli.pdf` (şifre sorulur, açmak için gerekir) |
+| **PDF şifresini kaldır** | PDF | `isim_sifresiz.pdf` (şifre sorulur, korumasız kopya kaydedilir) |
 | **ZIP yap** | Desteklenen tüm dosyalar (birden fazla seçerseniz hepsi tek ZIP olur) | tek dosya: `isim.zip`, çok dosya: `KlasörAdı.zip` |
 | **ZIP'i aç** | ZIP | `isim\` klasörü |
 
@@ -227,7 +229,7 @@ Bu bir **topluluk projesi** olsun istiyoruz. Programcı olmanız gerekmez:
 - [ ] Ayarlar penceresi (şu an `ayarlar.json` ile)
 - [ ] Video kırpma / sıkıştırma
 - [ ] Resim yeniden adlandırma (toplu, tarihe göre)
-- [ ] PDF'e şifre koyma / şifre kaldırma
+- [x] PDF'e şifre koyma / şifre kaldırma
 - [ ] RAR / 7z açma
 - [ ] Tek dosyalık, Python gerektirmeyen paket (PyInstaller)
 - [ ] Dijital imzalı kurulum programı
