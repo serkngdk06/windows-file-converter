@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+
+# Deneme dosyaları
+_test/
+
+# Kişisel tema resimleri (OKU.txt hariç)
+temalar/*
+!temalar/OKU.txt
+
+# Windows
+desktop.ini
+Thumbs.db
+
+# Programın çalışırken ürettikleri (geliştirme sırasında buraya düşebilir)
+hatalar.log
+ayarlar.json
+kuyruk/
+modeller/
+simge.ico
+
+# Eski (Autobot) logo: telifli, paylaşılmaz
+logo_eski*

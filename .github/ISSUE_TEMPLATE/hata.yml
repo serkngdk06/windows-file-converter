@@ -1,0 +1,32 @@
+name: Hata bildirimi / Bug report
+description: Bir şey çalışmadı / Something didn't work
+labels: ["hata / bug"]
+body:
+  - type: textarea
+    id: ne
+    attributes:
+      label: Ne oldu? / What happened?
+      description: Hangi dosyaya hangi işlemi uyguladınız, ne bekliyordunuz, ne oldu? / Which action on which file, what did you expect, what happened?
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows sürümü / Windows version
+      placeholder: "Windows 11 24H2"
+  - type: input
+    id: surum
+    attributes:
+      label: Program sürümü / Program version
+      placeholder: "1.0.0"
+  - type: dropdown
+    id: dil
+    attributes:
+      label: Arayüz dili / Interface language
+      options: ["Türkçe", "English"]
+  - type: textarea
+    id: log
+    attributes:
+      label: hatalar.log
+      description: İlerleme penceresindeki "Ayrıntılar" düğmesi açar. Kişisel dosya yolları varsa silebilirsiniz. / The "Details" button in the progress window opens it. Feel free to remove personal paths.
+      render: text

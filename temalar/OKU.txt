@@ -1,0 +1,11 @@
+﻿TEMA RESİMLERİ
+
+Ctrl+Alt+D ile açılan yuvarlak menünün ortasına kendi resminizi koymak için
+resmi bu klasöre temanın adıyla kaydedin (jpg, png veya webp):
+
+  taktik.jpg  ajan.jpg  blok.jpg  arcade.jpg  efsane.jpg  radyal.jpg  lab.jpg  soygun.jpg
+  vadi.jpg  hamle.jpg  kure.jpg  orumcek.jpg  kahraman.jpg  gece.jpg  sade.jpg  retro.jpg
+
+- Resim dairenin ortasında yuvarlak bir rozet olarak görünür (kare resimler en iyi sonucu verir).
+- Bir dilimin üzerine gelince resim kararır ve seçeneğin adı üstünde yazar.
+- Değişiklik, menünün bir sonraki açılışında görünür. Resmi silerseniz temanın kendi amblemi geri gelir.

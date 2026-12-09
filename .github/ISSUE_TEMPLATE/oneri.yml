@@ -1,0 +1,17 @@
+name: Özellik önerisi / Feature request
+description: Yeni bir dönüşüm, tema ya da fikir / A new conversion, theme or idea
+labels: ["öneri / enhancement"]
+body:
+  - type: textarea
+    id: fikir
+    attributes:
+      label: Fikriniz / Your idea
+      description: Ne olsun istiyorsunuz, hangi dosyalarda işe yarar? / What would you like, and for which files?
+    validations:
+      required: true
+  - type: checkboxes
+    id: katki
+    attributes:
+      label: Katkı / Contribution
+      options:
+        - label: Bunu kendim yapmak isterim / I'd like to build this myself
