@@ -664,7 +664,7 @@ class Sihirbaz : Form
             {
                 if (cKilavuz.Checked)
                 {
-                    string k = Path.Combine(KaynakKlasor(), En ? "README.en.md" : "README.md");
+                    string k = Path.Combine(KaynakKlasor(), En ? "README.md" : "README.tr.md");
                     if (!File.Exists(k)) k = Path.Combine(KaynakKlasor(), "README.md");
                     if (File.Exists(k)) Process.Start(new ProcessStartInfo("notepad.exe", "\"" + k + "\""));
                 }

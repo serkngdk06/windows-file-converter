@@ -1,172 +1,176 @@
 <p align="center">
-  <img src="logo.png" width="128" alt="Dosya Dönüştürücü logosu">
+  <img src="logo.png" width="128" alt="File Converter logo">
 </p>
 
-<p align="center"><b>Türkçe</b> · <a href="README.en.md">English</a></p>
+<p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a></p>
 
-<h1 align="center">Dosya Dönüştürücü</h1>
+<h1 align="center">File Converter <sub>(Dosya Dönüştürücü)</sub></h1>
 
 <p align="center">
-  Windows için açık kaynak, ücretsiz dosya dönüştürme aracı. Türkçe ve İngilizce arayüz.<br>
-  Dosyaya <b>sağ tıklayın → Dönüştür</b> ya da dosyaları seçip <b>Ctrl + Alt + D</b>'ye basın.<br>
-  Her şey bilgisayarınızda çalışır; dosyalarınız hiçbir yere gönderilmez.
+  A free, open-source file converter for Windows, in English and Turkish.<br>
+  <b>Right-click a file → Convert</b>, or select files and press <b>Ctrl + Alt + D</b>.<br>
+  Everything runs on your own computer; your files are never uploaded anywhere.
 </p>
 
 <p align="center">
-  <a href="https://github.com/serkngdk06/dosya-donusturucu/releases/latest"><b>⬇ İndir</b></a> ·
-  <a href="#neler-yapabilir">Özellikler</a> ·
-  <a href="#kurulum">Kurulum</a> ·
-  <a href="#kullanım">Kullanım</a> ·
-  <a href="#katkıda-bulunun">Katkıda bulunun</a>
+  <a href="https://github.com/serkngdk06/windows-file-converter/releases/latest"><b>⬇ Download</b></a> ·
+  <a href="#what-can-it-do">Features</a> ·
+  <a href="#installation">Install</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#contributing">Contribute</a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/python-3.12-3776AB" alt="Python 3.12">
-  <img src="https://img.shields.io/badge/lisans-MIT-green" alt="MIT lisansı">
-  <img src="https://img.shields.io/badge/katk%C4%B1lar-a%C3%A7%C4%B1k-brightgreen" alt="Katkılara açık">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license">
+  <img src="https://img.shields.io/badge/contributions-welcome-brightgreen" alt="Contributions welcome">
 </p>
 
 ---
 
 <p align="center">
-  <img src="docs/ekran/menu.png" width="420" alt="Ctrl+Alt+D ile açılan yuvarlak menü">
+  <img src="docs/ekran/en/menu.png" width="420" alt="The round menu opened with Ctrl+Alt+D">
 </p>
 
-## Bu proje nedir?
+## What is this?
 
-Dosya Dönüştürücü, günlük hayatta en sık ihtiyaç duyulan dosya işlemlerini tek bir yere toplayan **açık kaynaklı bir Windows aracıdır**: iPhone fotoğrafını JPG yapmak, videodan sesi almak, fotoğrafın arka planını silmek, Word'ü PDF'e çevirmek, büyük bir PDF'i küçültmek, dosyaları ZIP'lemek…
+File Converter is an **open-source Windows tool** that puts the file tasks people need every day in one place: turning an iPhone photo into a JPG, pulling the audio out of a video, removing a photo's background, turning a Word file into a PDF, shrinking a huge PDF, zipping files up…
 
-Bunun için bir web sitesine dosya yüklemeniz ya da ayrı ayrı programlar açmanız gerekmez. Dosyaya sağ tıklamanız yeterli. Arka plan silme bile yapay zekâ modeliyle **tamamen bilgisayarınızda** çalışır.
+You don't need to upload anything to a website or open a separate program for each task. Right-click the file and you're done. Even background removal runs with an AI model **entirely on your computer**.
 
-Proje **geliştirilmeye açıktır**. Yeni bir dönüşüm, yeni bir tema, hata düzeltmesi, çeviri ya da sadece bir fikir… Her türlü katkıyı memnuniyetle karşılıyoruz. Nasıl katkıda bulunacağınızı [aşağıda](#katkıda-bulunun) ve [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında bulabilirsiniz.
+The project is **open to everyone**. A new conversion, a new theme, a bug fix, a translation or just an idea: every contribution is welcome. See [Contributing](#contributing) below and [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Neler yapabilir?
+## What can it do?
 
-| İşlem | Hangi dosyalarda | Sonuç |
+| Action | Works on | Result |
 |---|---|---|
-| **JPG'ye çevir** | PNG, WEBP, HEIC (iPhone), BMP, TIFF, GIF ve kamera RAW (CR2, CR3, NEF, ARW, DNG, ORF, RW2, RAF…) | `isim.jpg` |
-| **PNG'ye çevir** | Tüm resimler (JPG dahil) | `isim.png` |
-| **Arka planı sil** | Tüm resimler | `isim_arkaplansiz.png` (şeffaf) |
-| **Küçült / sıkıştır** | Tüm resimler | `isim_kucuk.jpg` (uzun kenar 1920 px) |
-| **PDF yap** | Tüm resimler (birden fazla seçerseniz hepsi tek PDF olur, ada göre sıralı) | `Birlesik.pdf` |
-| **Konum / EXIF sil** | JPG, PNG, WEBP, HEIC… | `isim_temiz.jpg` (konum, kamera, tarih bilgisi silinir) |
-| **Sesi MP3 yap** | Video (MP4, MOV, MKV, AVI, WEBM…) ve ses (WAV, M4A, OGG, FLAC, AAC, WMA, OPUS…) | `isim.mp3` |
-| **GIF'e çevir** | Videolar | `isim.gif` (480 px genişlik, 12 kare/sn) |
-| **MP4'e çevir** | MOV, MKV, AVI, WMV, WEBM… | `isim.mp4` (her yerde açılan H.264) |
-| **PDF'e çevir** | Word (DOC, DOCX, RTF, ODT, TXT), Excel (XLS, XLSX, CSV, ODS), PowerPoint (PPT, PPTX, ODP) | `isim.pdf` (bilgisayardaki Office kullanılır) |
-| **Word'e çevir** | PDF | `isim.docx` |
-| **Sayfaları JPG yap** | PDF | tek sayfa: `isim.jpg`, çok sayfa: `isim_sayfalar\` klasörü |
-| **PDF'i sıkıştır** | PDF (özellikle taranmış ya da fotoğraflı belgeler) | `isim_kucuk.pdf` (resimler 120 dpi'ye indirilir, yazılar aynen kalır) |
-| **PDF'leri birleştir** | Birden fazla PDF (ada göre sıralı) | `Birlesik.pdf` |
-| **ZIP yap** | Desteklenen tüm dosyalar (birden fazla seçerseniz hepsi tek ZIP olur) | tek dosya: `isim.zip`, çok dosya: `KlasörAdı.zip` |
-| **ZIP'i aç** | ZIP | `isim\` klasörü |
+| **Convert to JPG** | PNG, WEBP, HEIC (iPhone), BMP, TIFF, GIF and camera RAW (CR2, CR3, NEF, ARW, DNG, ORF, RW2, RAF…) | `name.jpg` |
+| **Convert to PNG** | All images (including JPG) | `name.png` |
+| **Remove background** | All images | `name_arkaplansiz.png` (transparent) |
+| **Resize / compress** | All images | `name_kucuk.jpg` (long edge 1920 px) |
+| **Make PDF** | All images (several files become one PDF, sorted by name) | `Birlesik.pdf` |
+| **Remove location / EXIF** | JPG, PNG, WEBP, HEIC… | `name_temiz.jpg` (location, camera and date removed) |
+| **Extract audio as MP3** | Video (MP4, MOV, MKV, AVI, WEBM…) and audio (WAV, M4A, OGG, FLAC, AAC, WMA, OPUS…) | `name.mp3` |
+| **Convert to GIF** | Videos | `name.gif` (480 px wide, 12 fps) |
+| **Convert to MP4** | MOV, MKV, AVI, WMV, WEBM… | `name.mp4` (H.264, plays everywhere) |
+| **Convert to PDF** | Word (DOC, DOCX, RTF, ODT, TXT), Excel (XLS, XLSX, CSV, ODS), PowerPoint (PPT, PPTX, ODP) | `name.pdf` (uses the installed Microsoft Office) |
+| **Convert to Word** | PDF | `name.docx` |
+| **Pages to JPG** | PDF | one page: `name.jpg`, several pages: a `name_sayfalar\` folder |
+| **Compress PDF** | PDF (especially scanned or photo-heavy documents) | `name_kucuk.pdf` (images reduced to 120 dpi, text untouched) |
+| **Merge PDFs** | Several PDFs (sorted by name) | `Birlesik.pdf` |
+| **Make ZIP** | Any supported file (several files become one ZIP) | one file: `name.zip`, several: `FolderName.zip` |
+| **Extract ZIP** | ZIP | a `name\` folder |
 
-- Çıktılar **orijinal dosyanın yanına** kaydedilir. Orijinal dosyaya dokunulmaz. Aynı adda dosya varsa `isim (1).jpg` gibi yeni bir ad verilir.
-- Birden fazla dosya seçtiğinizde hepsi tek pencerede, sırayla işlenir.
-- Fotoğrafların yönü (EXIF döndürme) korunur, Türkçe karakterli dosya adları sorunsuz çalışır.
-- Arayüz **Türkçe** ve **İngilizce**dir; [dil nasıl değiştirilir](#dil--language).
+- Results are saved **next to the original file**; the original is never changed. If a file with the same name exists, a new name such as `name (1).jpg` is used.
+- When you select several files they are all processed in one window, one after another.
+- Photo orientation (EXIF rotation) is kept, and file names with non-English characters work fine.
+- Output file suffixes (`_kucuk`, `_temiz`, `Birlesik`…) are currently Turkish in both languages.
 
-**Örnek:** Dört taranmış PDF'i seçip *PDF'i sıkıştır* dediğinizde sağ altta küçük bir pencere ilerlemeyi gösterir; bitince "Klasörü aç" ile sonuca gidersiniz. Denemelerimizde 9,7 MB'lık taranmış bir A4 sayfası 0,8 MB'a indi.
-
-<p align="center">
-  <img src="docs/ekran/ilerleme.png" width="460" alt="İlerleme penceresi: işlem sırasında ve bittiğinde">
-</p>
-
-## Kurulum
-
-### Gereksinimler
-- **Windows 10** (1809 ve sonrası) ya da **Windows 11**. Yönetici izni gerekmez.
-- İlk kurulum için internet bağlantısı ve yaklaşık **1,2 GB** boş alan.
-- Python **gerekmez**: bilgisayarda yoksa kurulum Python 3.12'yi yalnızca sizin kullanıcınız için kendisi kurar (winget ile).
-- Word / Excel / PowerPoint → PDF dönüşümü için Microsoft Office. Diğer tüm işlemler Office olmadan çalışır.
-
-### Adımlar
-1. [**Releases**](https://github.com/serkngdk06/dosya-donusturucu/releases/latest) sayfasından `DosyaDonusturucu-x.y.z.zip` dosyasını indirin (ya da bu sayfada **Code → Download ZIP**).
-2. ZIP'e sağ tıklayıp **Tümünü ayıkla** deyin. Klasörü kalıcı bir yere koyun (ör. Belgeler ya da Masaüstü); tema resimleriniz bu klasörde durur.
-3. Klasördeki **`Kurulum.exe`**'ye çift tıklayın.
-
-> **"Windows bilgisayarınızı korudu" uyarısı:** **Ek bilgi → Yine de çalıştır**'a basın. Kurulum programı dijital olarak imzalı olmadığı için bu uyarı çıkar. Kaynak kodu [`kurulum/sihirbaz/Kurulum.cs`](kurulum/sihirbaz/Kurulum.cs) dosyasındadır; isterseniz `derle.bat` ile kendiniz derleyebilirsiniz.
-
-Kurulum, bilinen Windows kurulum sihirbazları gibi adım adım ilerler:
+**Example:** Select four scanned PDFs and choose *Compress PDF*. A small window in the corner shows the progress; when it's done, **Open folder** takes you to the results. In our tests a 9.7 MB scanned A4 page went down to 0.8 MB.
 
 <p align="center">
-  <img src="docs/ekran/kurulum.png" alt="Kurulum sihirbazı: hoş geldiniz, bileşen seçimi, kurulum ve bitiş ekranları">
+  <img src="docs/ekran/en/ilerleme.png" width="460" alt="Progress window while working and when finished">
 </p>
 
-**Bileşenleri seçin** sayfasında şunları açıp kapatabilirsiniz:
-- Sağ tık menüsüne "Dönüştür" (her zaman kurulur, 76 dosya türü)
-- **Klasik (tam) sağ tık menüsü:** Windows 11'de "Daha fazla seçenek göster"e basmanız gerekmez
-- Ctrl+Alt+D kısayol tuşu Windows açılışında başlasın
-- Arka plan silme modelini şimdi indir (~170 MB; işaretlemezseniz ilk kullanımda iner)
-- Masaüstüne ve Başlat menüsüne kısayol
+## Installation
 
-Kurulum şunları yapar:
-- Program dosyalarını `C:\Users\<siz>\.dosya-donusturucu` klasörüne koyar.
-- Programı **Ayarlar → Uygulamalar** listesine ekler (oradan kaldırılabilir).
-- Sonunda Gezgin bir kez kapanıp açılır (yeni menünün görünmesi için). Bu normaldir.
+### Requirements
+- **Windows 10** (1809 or later) or **Windows 11**. No administrator rights needed.
+- An internet connection for the first install and about **1.2 GB** of free space.
+- Python is **not** required: if it's missing, setup installs Python 3.12 for your user only (via winget).
+- Microsoft Office for Word / Excel / PowerPoint → PDF. Everything else works without Office.
 
-`Kurulum.exe` kurulumdan sonra yeniden çalıştırılırsa **Güncelle / onar** ya da **Kaldır** seçeneklerini sunar. Yeni bir sürüm çıktığında klasörü yenisiyle değiştirip **Güncelle / onar** demeniz yeterlidir; ayarlarınız korunur.
+### Steps
+1. Download `DosyaDonusturucu-x.y.z.zip` from [**Releases**](https://github.com/serkngdk06/windows-file-converter/releases/latest) (or **Code → Download ZIP** on this page).
+2. Right-click the ZIP and choose **Extract All**. Keep the folder somewhere permanent (e.g. Documents or Desktop); your theme pictures live there.
+3. Double-click **`Kurulum.exe`** in the folder. On the first page, pick **English** in the **Dil / Language** box.
 
-## Kullanım
+> **"Windows protected your PC" warning:** click **More info → Run anyway**. It appears because the installer isn't digitally signed. Its source code is in [`kurulum/sihirbaz/Kurulum.cs`](kurulum/sihirbaz/Kurulum.cs), and you can build it yourself with `derle.bat`.
 
-### Sağ tık menüsü
-Dosya(ları) seçin, sağ tıklayın, **Dönüştür** menüsünden işlemi seçin. Menüde yalnızca o dosya türüne uyan işlemler görünür (ör. PDF'e sağ tıklayınca *Word'e çevir, Sayfaları JPG yap, PDF'i sıkıştır, PDF'leri birleştir, ZIP yap*).
-
-### Ctrl + Alt + D: yuvarlak menü
-Gezgin'de veya masaüstünde dosya(ları) seçip **Ctrl+Alt+D**'ye basın. Fare imlecinin olduğu yerde yuvarlak bir seçim menüsü açılır:
-- Fareyi bir dilimin üzerine getirip tıklayın ya da **1-9** tuşlarına basın.
-- **← → ↑ ↓** ile gezip **Enter** ile seçebilirsiniz.
-- **Tab** (ya da dairenin ortasına tıklamak) temayı değiştirir; seçtiğiniz tema hatırlanır.
-- **L** dili değiştirir (Türkçe ↔ English).
-- **Esc**, sağ tık ya da dairenin dışına tıklamak menüyü kapatır.
-
-> Ctrl+Alt+D, seçimi okumak için bir anlığına Ctrl+C kullanır. Panonuzdaki metin, resim ya da kopyalanmış dosyalar hemen geri yüklenir.
-
-### Dil / Language
-Program ilk kurulumda Windows'un diliyle açılır (Türkçe Windows'ta Türkçe, diğerlerinde İngilizce). Değiştirmek için üç yol var:
-- Kurulum sihirbazının ilk sayfasındaki **Dil / Language** kutusu.
-- Yuvarlak menü açıkken **L** tuşu: dil hemen değişir; sağ tık menüsü, kısayol adları ve Uygulamalar kaydı da yeni dilde yeniden yazılır.
-- `ayarlar.json` içinde `"dil": "tr"` ya da `"dil": "en"`.
-
-### Masaüstü ve Başlat menüsü kısayolu
-Tıklayınca dosya seçme penceresi açılır, seçtiğiniz dosyalar için yuvarlak menü gelir. Dosyaları masaüstündeki simgenin **üstüne sürükleyip bırakmak** da çalışır.
-
-### Temalar
-Yuvarlak menünün 16 teması var. Bazıları sevilen oyun ve dizilerin **havasından esinlenen özgün çizimlerdir**; hiçbirinde oyun ya da dizilerin kendi görselleri, logoları kullanılmaz ve bu yapımlarla bir bağlantısı yoktur.
+Setup works like any familiar Windows installer, step by step:
 
 <p align="center">
-  <img src="docs/ekran/temalar.png" alt="16 temanın hepsi">
+  <img src="docs/ekran/en/kurulum.png" alt="Setup wizard: welcome, choose components, installing and finish pages">
 </p>
 
-| Tema | Esin kaynağı | Görünüm |
+On the **Choose components** page you can turn these on or off:
+- "Convert" in the right-click menu (always installed, 76 file types)
+- **Classic (full) right-click menu:** on Windows 11 you won't need "Show more options"
+- Start the Ctrl+Alt+D hotkey with Windows
+- Download the background removal model now (~170 MB; otherwise it downloads on first use)
+- Desktop and Start menu shortcuts
+
+What setup does:
+- Puts the program files in `C:\Users\<you>\.dosya-donusturucu`.
+- Adds the program to **Settings → Apps** (you can uninstall it from there).
+- Restarts File Explorer once at the end so the new menu appears. This is normal.
+
+If you run `Kurulum.exe` again after installing, it offers **Update / repair** or **Uninstall**. When a new version comes out, replace the folder with the new one and choose **Update / repair**; your settings are kept.
+
+## Usage
+
+### Right-click menu
+Select file(s), right-click, and pick an action from the **Convert** menu. Only the actions that fit that file type appear (for a PDF: *Convert to Word, Pages to JPG, Compress PDF, Merge PDFs, Make ZIP*).
+
+### Ctrl + Alt + D: the round menu
+Select file(s) in File Explorer or on the desktop and press **Ctrl+Alt+D**. A round menu opens where your mouse pointer is:
+- Point at a slice and click, or press **1-9**.
+- Move with **← → ↑ ↓** and choose with **Enter**.
+- **Tab** (or clicking the centre of the circle) changes the theme; your choice is remembered.
+- **L** switches the language (Türkçe ↔ English).
+- **Esc**, a right-click, or clicking outside the circle closes the menu.
+
+> Ctrl+Alt+D briefly uses Ctrl+C to read the selection. Whatever was on your clipboard (text, image or copied files) is put back right away.
+
+### Language
+On first install the program follows your Windows language (Turkish Windows → Turkish, anything else → English). There are three ways to change it:
+- The **Dil / Language** box on the first page of the setup wizard.
+- Press **L** while the round menu is open. The language changes at once, and the right-click menu, shortcut names and the Apps entry are rewritten in the new language.
+- Set `"dil": "en"` or `"dil": "tr"` in `ayarlar.json`.
+
+<p align="center">
+  <img src="docs/ekran/diller.png" width="720" alt="The round menu in Turkish and English, the L key, and the language box in setup">
+</p>
+
+### Desktop and Start menu shortcut
+Clicking it opens a file picker and then the round menu for the files you chose. You can also **drag files onto the desktop icon**.
+
+### Themes
+The round menu has 16 themes. Some are **original drawings inspired by the mood** of popular games and shows; none of them use the games' or shows' own artwork or logos, and the project has no affiliation with them. Theme names are short Turkish identifiers.
+
+<p align="center">
+  <img src="docs/ekran/en/temalar.png" alt="All 16 themes">
+</p>
+
+| Theme | Inspired by | Look |
 |---|---|---|
-| **taktik** | Taktik nişancı oyunlarının silah alma menüsü | Koyu zemin, turuncu çerçeve, nişangah, "$ dosya sayısı" |
-| **ajan** | Ajan seçimli nişancı oyunları | Lacivert ve mercan kırmızısı, açılı arma |
-| **blok** | Blok/küp dünyası oyunları | Çim ve toprak blokları, çim küpü |
-| **arcade** | Retro oyun salonu | Mor zemin, tarama çizgileri, oyun kolu |
-| **efsane** | Fantastik MOBA oyunları | Gece mavisi, altın çift çerçeve, kalkan ve kılıç |
-| **radyal** | – | Sade koyu daire, mavi vurgu |
-| **lab** | Kimya laboratuvarı dizileri | Koyu yeşil, altıgen desen, periyodik tablo kutusu |
-| **soygun** | Soygun dizileri | Siyah ve kırmızı, kasa kilidi, daktilo yazısı |
-| **vadi** | Türk aksiyon dizileri | Kömür grisi, koyu kırmızı, kurt başı |
-| **hamle** | İntikam dizileri | Bordo ve altın, maça ası |
-| **kure** | Savaş küresi çizgi filmleri | Lacivert, turuncu ve turkuaz, üç kabuklu küre |
-| **orumcek** | Örümcek kahramanlar | Kırmızı ve mavi dilimler, ağ çizgileri |
-| **kahraman** | Çizgi roman | Sarı benekli zemin, kalın siyah çizgiler, "BAM!" |
-| **gece** | – | Koyu, mor vurgulu |
-| **sade** | – | Açık renkli, Windows benzeri |
-| **retro** | – | Siyah üzerine yeşil terminal |
+| **taktik** | Buy menus in tactical shooters | Dark background, orange frame, crosshair |
+| **ajan** | Agent-based tactical shooters | Navy and coral red, angled crest |
+| **blok** | Block/cube world games | Grass and dirt blocks, grass cube |
+| **arcade** | Retro arcades | Purple background, scanlines, joystick |
+| **efsane** | Fantasy MOBA games | Midnight blue, double gold frame, shield and sword |
+| **radyal** | – | Plain dark circle, blue accent |
+| **lab** | Chemistry lab TV dramas | Dark green, hex pattern, periodic table tile |
+| **soygun** | Heist TV series | Black and red, safe dial, typewriter text |
+| **vadi** | Turkish action series | Charcoal grey, dark red, wolf head |
+| **hamle** | Revenge dramas | Burgundy and gold, ace of spades |
+| **kure** | Battle-sphere cartoons | Navy, orange and turquoise, three-shell sphere |
+| **orumcek** | Spider heroes | Red and blue slices, web lines |
+| **kahraman** | Comic books | Yellow halftone, bold black lines, "BAM!" |
+| **gece** | – | Dark with a purple accent |
+| **sade** | – | Light, Windows-like |
+| **retro** | – | Green-on-black terminal |
 
-**Temalara kendi resminizi koymak:** Program klasöründeki `temalar` klasörüne temanın kısa adıyla bir resim kaydedin (`taktik.jpg`, `vadi.png`, `kure.webp`…). Resim dairenin ortasında yuvarlak bir rozet olarak görünür; kare resimler en iyi sonucu verir. Resmi silerseniz temanın kendi amblemi geri gelir. (Kişisel resimleriniz `.gitignore` sayesinde depoya gitmez.)
+**Putting your own picture in a theme:** save a picture named after the theme (`taktik.jpg`, `vadi.png`, `kure.webp`…) in the `temalar` folder inside the program folder. It appears as a round badge in the middle of the circle; square pictures look best. Delete it to get the theme's own emblem back. (Your personal pictures never reach the repository, thanks to `.gitignore`.)
 
-## Ayarlar
+## Settings
 
-Ayarlar `C:\Users\<siz>\.dosya-donusturucu\ayarlar.json` dosyasında tutulur. Dosya, temayı ilk kez değiştirdiğinizde oluşur; yoksa Not Defteri ile kendiniz oluşturabilirsiniz:
+Settings live in `C:\Users\<you>\.dosya-donusturucu\ayarlar.json`. The file is created the first time you change the theme or language; you can also create it yourself in Notepad:
 
 ```json
 {
-  "dil": "tr",
+  "dil": "en",
   "tema": "taktik",
   "jpg_kalite": 92,
   "kucult_px": 1920,
@@ -183,82 +187,84 @@ Ayarlar `C:\Users\<siz>\.dosya-donusturucu\ayarlar.json` dosyasında tutulur. Do
 }
 ```
 
-- `dil`: `tr` ya da `en`. Yazılmazsa Windows'un diline göre seçilir.
-- `gif_en_fazla_sn`: GIF'e videonun ilk kaç saniyesi alınsın (0 = tamamı).
-- `arkaplan_modeli`: `isnet-general-use` (varsayılan, genel amaçlı), `u2net_human_seg` (insan fotoğrafları), `birefnet-general` (en iyi kalite, çok daha yavaş ve ~900 MB).
-- `pdf_sikistir_dpi` / `pdf_sikistir_kalite`: PDF sıkıştırırken resimlerin çözünürlüğü ve JPEG kalitesi. Daha küçük dosya için düşürün (ör. 96 / 60), daha net sonuç için yükseltin (ör. 150 / 80). PDF zaten küçükse yeni dosya oluşturulmaz.
+- `dil`: language, `en` or `tr`. If missing, it follows Windows.
+- `tema`: theme name. `jpg_kalite` / `kucult_px` / `kucult_kalite`: JPG quality, resize long edge and quality.
+- `mp3_bitrate`, `gif_genislik` (GIF width), `gif_fps`, `gif_en_fazla_sn`: how many seconds of the video go into a GIF (0 = all).
+- `arkaplan_modeli`: background removal model. `isnet-general-use` (default, general), `u2net_human_seg` (photos of people), `birefnet-general` (best quality, much slower, ~900 MB).
+- `pdf_sikistir_dpi` / `pdf_sikistir_kalite`: image resolution and JPEG quality when compressing PDFs. Lower them for smaller files (e.g. 96 / 60), raise them for sharper results (e.g. 150 / 80). If the PDF is already small, no new file is created.
 
-## Sorun giderme
+## Troubleshooting
 
-- **Menüde "Dönüştür" görünmüyor:** `Kurulum.exe` → **Güncelle / onar** yapın. Klasik menüyü kapattıysanız menü "Diğer seçenekleri göster" (ya da Shift + sağ tık) altındadır.
-- **Ctrl+Alt+D çalışmıyor:** Bilgisayarı yeniden başlatın ya da **Güncelle / onar** yapın. Başka bir program aynı tuşu kullanıyorsa ekranın sağ altında uyarı çıkar.
-- **"Yetkisiz değişiklikler engellendi" (Denetimli klasör erişimi):** Windows Güvenliği'nde bu özellik açıksa Belgeler/Masaüstü gibi korumalı klasörlere yazmayı engelleyebilir. *Windows Güvenliği → Virüs ve tehdit koruması → Fidye yazılımı koruması → Bir uygulamaya izin ver* bölümünden `C:\Users\<siz>\.dosya-donusturucu\venv\Scripts\pythonw.exe` dosyasına izin verin.
-- **Bir dosyada hata oldu:** İlerleme penceresindeki **Ayrıntılar** düğmesi hata kaydını (`hatalar.log`) açar. Hata tekrarlıyorsa bu kaydı bir [issue](https://github.com/serkngdk06/dosya-donusturucu/issues) ile paylaşın.
-- **Arka plan silme ilk seferde yavaş:** Model ilk kullanımda belleğe yüklenir; sonraki dosyalar daha hızlı işlenir.
-- **Kurulum "Python bulunamadı" diyor:** [python.org](https://www.python.org/downloads/) adresinden Python 3.12 kurup kurulumu tekrar çalıştırın.
+- **"Convert" doesn't appear in the menu:** run `Kurulum.exe` → **Update / repair**. If you turned the classic menu off, the item is under "Show more options" (or Shift + right-click).
+- **Ctrl+Alt+D does nothing:** restart the computer or run **Update / repair**. If another program uses the same keys, a notice appears in the bottom-right corner.
+- **"Unauthorized changes blocked" (Controlled folder access):** if this Windows Security feature is on, it can block writing to protected folders such as Documents or Desktop. Go to *Windows Security → Virus & threat protection → Ransomware protection → Allow an app* and allow `C:\Users\<you>\.dosya-donusturucu\venv\Scripts\pythonw.exe`.
+- **A file failed:** the **Details** button in the progress window opens the error log (`hatalar.log`). If it keeps happening, share that log in an [issue](https://github.com/serkngdk06/windows-file-converter/issues).
+- **Background removal is slow the first time:** the model loads into memory on first use; later files are faster.
+- **Setup says Python was not found:** install Python 3.12 from [python.org](https://www.python.org/downloads/) and run setup again.
 
-## Kaldırma
+## Uninstalling
 
-Üç yoldan biriyle kaldırabilirsiniz:
-- **Ayarlar → Uygulamalar → Yüklü uygulamalar → Dosya Dönüştürücü → Kaldır**
-- Başlat menüsünde **Dosya Dönüştürücü'yü kaldır**
-- `Kurulum.exe` → **Bilgisayardan kaldır**
+Any of these works:
+- **Settings → Apps → Installed apps → File Converter → Uninstall**
+- **Uninstall File Converter** in the Start menu
+- `Kurulum.exe` → **Uninstall from this computer**
 
-Sağ tık menüsü, kısayollar, Ctrl+Alt+D, Uygulamalar kaydı ve `.dosya-donusturucu` klasörü silinir. Klasik menüyü bu araç açtıysa Windows 11 menüsü eski haline döner. Dönüştürdüğünüz dosyalara dokunulmaz.
+The right-click menu, shortcuts, Ctrl+Alt+D, the Apps entry and the `.dosya-donusturucu` folder are removed. If this tool turned on the classic menu, Windows 11's menu goes back to normal. Your converted files are not touched.
 
-## Katkıda bulunun
+## Contributing
 
-Bu bir **topluluk projesi** olsun istiyoruz. Programcı olmanız gerekmez:
+We'd like this to be a **community project**. You don't have to be a programmer:
 
-- 🐞 **Hata bildirin:** Bir şey çalışmadıysa [yeni bir issue açın](https://github.com/serkngdk06/dosya-donusturucu/issues/new/choose). Windows sürümünüzü, hangi dosyayla ne yaptığınızı ve varsa `hatalar.log` içeriğini yazın.
-- 💡 **Fikir önerin:** "Şu dönüşüm de olsa" dediğiniz bir şey varsa öneri olarak açın.
-- 🎨 **Tema tasarlayın:** Yeni bir yuvarlak menü teması eklemek tek bir sözlük ve isteğe bağlı küçük bir amblem çizimi kadar kolay (`uygulama/secim.py`).
-- 🔧 **Kod gönderin:** Yeni bir dönüşüm eklemek genellikle tek bir fonksiyon ve listeye bir satırdır. Ayrıntılar [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında.
-- 🌍 **Çeviri:** Arayüz Türkçe ve İngilizce. Yeni bir dil eklemek için tek yapmanız gereken `uygulama/dil.py` dosyasındaki metinleri çevirmek (Almanca, Azerbaycan Türkçesi, Arapça… hepsine açığız).
-- ⭐ **Yıldız verin ve paylaşın:** Projeyi beğendiyseniz yıldız vermeniz daha çok kişiye ulaşmasını sağlar.
+- 🐞 **Report a bug:** if something didn't work, [open an issue](https://github.com/serkngdk06/windows-file-converter/issues/new/choose). Include your Windows version, what you did with which file, and the contents of `hatalar.log` if there is one.
+- 💡 **Suggest an idea:** "it would be great if it could also…" — open a feature request.
+- 🎨 **Design a theme:** a new round-menu theme is one dictionary plus an optional small emblem drawing (`uygulama/secim.py`).
+- 🔧 **Send code:** a new conversion is usually one function and one line in a list. Details in [CONTRIBUTING.md](CONTRIBUTING.md).
+- 🌍 **Translate:** the interface is Turkish and English. Adding a language only means translating the texts in `uygulama/dil.py` (German, Azerbaijani, Arabic… all welcome).
+- ⭐ **Star and share:** if you like the project, a star helps more people find it.
 
-**Yol haritası / katkı bekleyen fikirler**
-- [x] İngilizce arayüz
-- [ ] Daha fazla dil (`uygulama/dil.py`)
-- [ ] Ayarlar penceresi (şu an `ayarlar.json` ile)
-- [ ] Video kırpma / sıkıştırma
-- [ ] Resim yeniden adlandırma (toplu, tarihe göre)
-- [ ] PDF'e şifre koyma / şifre kaldırma
-- [ ] RAR / 7z açma
-- [ ] Tek dosyalık, Python gerektirmeyen paket (PyInstaller)
-- [ ] Dijital imzalı kurulum programı
+**Roadmap / ideas waiting for contributors**
+- [x] English interface
+- [ ] More languages (`uygulama/dil.py`)
+- [ ] Translated output file names
+- [ ] A settings window (currently `ayarlar.json`)
+- [ ] Video trimming / compression
+- [ ] Batch renaming of photos (by date)
+- [ ] Add / remove PDF passwords
+- [ ] Extract RAR / 7z
+- [ ] A single-file package that doesn't need Python (PyInstaller)
+- [ ] A digitally signed installer
 
-## Nasıl çalışır? (geliştiriciler için)
+## How it works (for developers)
 
 ```
 Dosya Donusturucu\
-  Kurulum.exe            kurulum sihirbazı (kurma, güncelleme, kaldırma)
-  logo.png               program simgesi
-  temalar\               yuvarlak menüye kendi resimleriniz
-  docs\ekran\            README ekran görüntüleri (en\ altında İngilizceleri)
-  README.en.md           İngilizce README
+  Kurulum.exe            setup wizard (install, update, uninstall)
+  logo.png               program icon
+  temalar\               your own pictures for the round menu
+  docs\ekran\            README screenshots (English ones in en\)
   kurulum\
-    kur.ps1 / kaldir.ps1 sihirbazın çalıştırdığı kurulum/kaldırma betikleri
-    logo.ico, logo_ciz.py simge ve onu çizen betik
-    sihirbaz\            Kurulum.exe'nin C# kaynak kodu; derle.bat ile derlenir
+    kur.ps1 / kaldir.ps1 install / uninstall scripts the wizard runs
+    logo.ico, logo_ciz.py icon and the script that draws it
+    sihirbaz\            C# source of Kurulum.exe; build with derle.bat
   uygulama\
-    donustur.py          tüm dönüşümler, işlem kuyruğu ve ilerleme penceresi
-    dil.py               arayüz metinleri (Türkçe / English); yeni dil buraya eklenir
-    secim.py             Ctrl+Alt+D yuvarlak menüsü ve temalar (Pillow ile çizilir)
-    kisayol.pyw          arka planda Ctrl+Alt+D'yi dinler; kısayol için dosya seçtirir
-    menu_kayit.py        sağ tık menüsü, kısayollar ve Uygulamalar kaydı
-    requirements.txt     Python paketleri
+    donustur.py          all conversions, the job queue and the progress window
+    dil.py               interface texts (Türkçe / English); add new languages here
+    secim.py             the Ctrl+Alt+D round menu and themes (drawn with Pillow)
+    kisayol.pyw          listens for Ctrl+Alt+D in the background; file picker for the shortcut
+    menu_kayit.py        right-click menu, shortcuts and Apps entry
+    requirements.txt     Python packages
 ```
 
-- **Sağ tık menüsü** `HKCU\Software\Classes\SystemFileAssociations\<uzantı>\shell` altına yazılır; yönetici izni gerekmez.
-- Gezgin birden çok dosya seçildiğinde her dosya için ayrı bir işlem başlatır; `donustur.py kuyruk` bunları kilitli bir kuyrukla **tek pencerede** toplar.
-- **Ctrl+Alt+D**, `RegisterHotKey` ile dinlenir; seçili dosyalar pano üzerinden (CF_HDROP) okunur ve pano hemen eski haline getirilir.
-- **Kurulum sihirbazı** Windows'ta hazır bulunan .NET Framework ile derlenen tek dosyalık bir WinForms programıdır; ek bir şey kurmanız gerekmez.
+- The **right-click menu** is written under `HKCU\Software\Classes\SystemFileAssociations\<ext>\shell`, so no admin rights are needed.
+- When several files are selected, Explorer starts one process per file; `donustur.py kuyruk` gathers them with a locked queue into **one window**.
+- **Ctrl+Alt+D** is registered with `RegisterHotKey`; the selected files are read through the clipboard (CF_HDROP) and the clipboard is restored immediately.
+- The **setup wizard** is a single-file WinForms program compiled with the .NET Framework that ships with Windows, so nothing extra is needed.
+- The code uses Turkish names for variables and functions. Don't let that stop you: ask in an issue whenever something is unclear.
 
-**Kullanılan açık kaynak araçlar:** Python · [Pillow](https://python-pillow.org/) + [pillow-heif](https://github.com/bigcat88/pillow_heif) · [rawpy](https://github.com/letmaik/rawpy) · [rembg](https://github.com/danielgatis/rembg) · [FFmpeg](https://ffmpeg.org/) ([imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg)) · [PyMuPDF](https://github.com/pymupdf/PyMuPDF) · [pdf2docx](https://github.com/ArtifexSoftware/pdf2docx) · [pywin32](https://github.com/mhammond/pywin32)
+**Open-source tools used:** Python · [Pillow](https://python-pillow.org/) + [pillow-heif](https://github.com/bigcat88/pillow_heif) · [rawpy](https://github.com/letmaik/rawpy) · [rembg](https://github.com/danielgatis/rembg) · [FFmpeg](https://ffmpeg.org/) ([imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg)) · [PyMuPDF](https://github.com/pymupdf/PyMuPDF) · [pdf2docx](https://github.com/ArtifexSoftware/pdf2docx) · [pywin32](https://github.com/mhammond/pywin32)
 
-> **Lisans notu:** Bu projenin kendi kodu MIT lisanslıdır. Kurulumda indirilen kütüphanelerin her biri kendi lisansına tabidir; örneğin PyMuPDF **AGPL-3.0**, FFmpeg **LGPL/GPL** lisanslıdır.
+> **License note:** this project's own code is MIT licensed. Each library downloaded during setup has its own license; for example PyMuPDF is **AGPL-3.0** and FFmpeg is **LGPL/GPL**.
 
-## Lisans
+## License
 
-[MIT](LICENSE). Özgürce kullanabilir, değiştirebilir ve dağıtabilirsiniz.
+[MIT](LICENSE). Free to use, change and share.

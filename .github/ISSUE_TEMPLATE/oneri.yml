@@ -1,6 +1,6 @@
-name: Özellik önerisi / Feature request
-description: Yeni bir dönüşüm, tema ya da fikir / A new conversion, theme or idea
-labels: ["öneri / enhancement"]
+name: Feature request / Özellik önerisi
+description: A new conversion, theme or idea / Yeni bir dönüşüm, tema ya da fikir
+labels: ["enhancement"]
 body:
   - type: textarea
     id: fikir

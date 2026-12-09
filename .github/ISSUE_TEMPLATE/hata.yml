@@ -1,6 +1,6 @@
-name: Hata bildirimi / Bug report
-description: Bir şey çalışmadı / Something didn't work
-labels: ["hata / bug"]
+name: Bug report / Hata bildirimi
+description: Something didn't work / Bir şey çalışmadı
+labels: ["bug"]
 body:
   - type: textarea
     id: ne

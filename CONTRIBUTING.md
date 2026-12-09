@@ -1,110 +1,112 @@
-# Katkıda bulunma rehberi
+# Contributing
 
-> **English speakers:** contributions in English are very welcome too. Issues and pull requests can be written in English; see the [English README](README.en.md).
+**English** · [Türkçe](CONTRIBUTING.tr.md)
 
-Dosya Dönüştürücü'ye katkıda bulunmak istediğiniz için teşekkürler! 🎉
-Bu rehber, ilk katkınızı olabildiğince kolay yapabilmeniz için yazıldı.
+Thanks for wanting to help File Converter! 🎉
+This guide tries to make your first contribution as easy as possible. Issues and pull requests are welcome in **English or Turkish**.
 
-## Katkı yolları
+## Ways to contribute
 
-| Ne yapmak istiyorsunuz? | Nasıl? |
+| What do you want to do? | How |
 |---|---|
-| Hata bildirmek | [Issues](https://github.com/serkngdk06/dosya-donusturucu/issues/new/choose) → **Hata bildirimi** |
-| Yeni özellik önermek | [Issues](https://github.com/serkngdk06/dosya-donusturucu/issues/new/choose) → **Özellik önerisi** |
-| Kod, tema ya da çeviri eklemek | Depoyu fork'layın, bir dal açın, Pull Request gönderin |
+| Report a bug | [Issues](https://github.com/serkngdk06/windows-file-converter/issues/new/choose) → **Bug report** |
+| Suggest a feature | [Issues](https://github.com/serkngdk06/windows-file-converter/issues/new/choose) → **Feature request** |
+| Add code, a theme or a translation | Fork the repo, create a branch, open a pull request |
 
-Büyük bir değişikliğe başlamadan önce bir issue açıp fikrinizi paylaşmanız, aynı işin iki kez yapılmasını önler.
+Before starting something big, open an issue to share the idea, so nobody does the same work twice.
 
-## Geliştirme ortamı
+## Development setup
 
-1. Windows 10/11 ve **Python 3.12** (python.org'dan) kurun.
-2. Depoyu klonlayın:
+1. Install Windows 10/11 and **Python 3.12** (from python.org).
+2. Clone the repository:
    ```powershell
-   git clone https://github.com/serkngdk06/dosya-donusturucu.git
-   cd dosya-donusturucu
+   git clone https://github.com/serkngdk06/windows-file-converter.git
+   cd windows-file-converter
    ```
-3. Programı kendi bilgisayarınıza kurun (geliştirme kopyasından):
+3. Install the program on your own computer from your working copy:
    ```powershell
-   powershell -ExecutionPolicy Bypass -File kurulum\kur.ps1
+   powershell -ExecutionPolicy Bypass -File kurulum\kur.ps1 -Dil en
    ```
-   Kurulum `uygulama\` klasörünü `%USERPROFILE%\.dosya-donusturucu\uygulama` içine kopyalar. Kodda değişiklik yaptıktan sonra komutu tekrar çalıştırarak güncelleyin.
-4. Bir dönüşümü menüsüz denemek için:
+   This copies `uygulama\` to `%USERPROFILE%\.dosya-donusturucu\uygulama`. Run the command again after changing the code.
+4. To try a conversion without the menu:
    ```powershell
-   %USERPROFILE%\.dosya-donusturucu\venv\Scripts\python.exe uygulama\donustur.py dene pdfsikistir C:\yol\dosya.pdf
+   %USERPROFILE%\.dosya-donusturucu\venv\Scripts\python.exe uygulama\donustur.py dene pdfsikistir C:\path\file.pdf
    ```
-5. Yuvarlak menüyü bir temayla önizlemek için:
+5. To preview the round menu in a theme and language:
    ```powershell
-   %USERPROFILE%\.dosya-donusturucu\venv\Scripts\python.exe uygulama\secim.py kahraman
+   %USERPROFILE%\.dosya-donusturucu\venv\Scripts\python.exe uygulama\secim.py kahraman en
    ```
 
-## Yeni bir dönüşüm eklemek
+> The code uses Turkish names (`donustur` = convert, `secim` = selection, `dil` = language, `ayarlar` = settings, `kurulum` = setup). If something is unclear, just ask in an issue.
 
-Tüm dönüşümler `uygulama/donustur.py` içindedir.
+## Adding a new conversion
 
-1. `ISLEMLER` listesine bir satır ekleyin:
+All conversions live in `uygulama/donustur.py`.
+
+1. Add a line to the `ISLEMLER` list:
    ```python
-   Islem("anahtar", "Menüde görünen ad", "kısa açıklama", "KATEGORİ", {".uzanti1", ".uzanti2"}),
+   Islem("key", "Turkish label", "short note", "CATEGORY", {".ext1", ".ext2"}),
    ```
-   Birden çok dosyadan **tek** çıktı üretiyorsa (PDF birleştirme, ZIP gibi) sonuna `toplu=True` ekleyin.
-2. İşi yapan fonksiyonu yazın:
-   - tek tek işlenenler için `def yap_anahtar(p: Path, a: dict) -> Path`
-   - toplu olanlar için `def yap_anahtar(dosyalar, a, ilerleme) -> Path`
+   If it turns several files into **one** output (like merging PDFs or ZIP), add `toplu=True`.
+2. Write the function that does the work:
+   - per file: `def yap_key(p: Path, a: dict) -> Path`
+   - batch: `def yap_key(dosyalar, a, ilerleme) -> Path`
 
-   Çıktıyı **orijinalin yanına** yazın ve adını `benzersiz(...)` ile alın; orijinal dosyayı asla değiştirmeyin. Hata durumunda kullanıcıya gösterilecek **Türkçe** bir `RuntimeError` fırlatın.
-3. Fonksiyonu `YAPICILAR` (ya da `TOPLU_YAPICILAR`) sözlüğüne ekleyin.
-4. Yeni bir dosya türü eklediyseniz, uzantı kümesini `menu_kayit.py` içindeki `tum = sorted(...)` satırına da ekleyin.
-5. Gerekiyorsa `requirements.txt` dosyasına paketi ekleyin.
-6. README'deki "Neler yapabilir?" tablosunu güncelleyin.
+   Write the output **next to the original** and get its name from `benzersiz(...)`; never modify the original file. On failure raise a `RuntimeError` with a message from `dil.py` (see below).
+3. Register the function in `YAPICILAR` (or `TOPLU_YAPICILAR`).
+4. If you added a new file type, add its extension set to the `tum = sorted(...)` line in `menu_kayit.py`.
+5. Add any new package to `requirements.txt`.
+6. Add the action's Turkish and English names to `ISLEM_METIN` in `uygulama/dil.py`, and any new messages to `METIN` in both languages; use them in code with `_("key")`.
+7. Update the "What can it do?" table in both READMEs.
 
-7. `uygulama/dil.py` içindeki `ISLEM_METIN` sözlüğüne işlemin Türkçe ve İngilizce adını ekleyin; yeni hata mesajlarını da `METIN` sözlüğüne iki dilde yazın ve kodda `_("anahtar")` ile kullanın.
+The right-click menu and the round menu pick up the new action automatically.
 
-Sağ tık menüsü ve yuvarlak menü yeni işlemi kendiliğinden gösterir.
+## Adding a language
 
-## Yeni bir dil eklemek
+All interface texts are in `uygulama/dil.py`:
 
-Tüm arayüz metinleri `uygulama/dil.py` dosyasındadır:
+1. Add the language code (e.g. `"de"`) to `DILLER` and its name to `DIL_ADLARI`.
+2. Add a new section with the same keys to `METIN`, `ISLEM_METIN` and `TEMA_METIN` and translate it. Missing keys fall back to Turkish.
+3. Optionally map the Windows language in `sistem_dili()`. The setup wizard (`Kurulum.cs`) and `kur.ps1` / `kaldir.ps1` currently know only Turkish and English.
 
-1. `DILLER` listesine dil kodunu (ör. `"de"`) ve `DIL_ADLARI`'na adını ekleyin.
-2. `METIN`, `ISLEM_METIN` ve `TEMA_METIN` sözlüklerine aynı anahtarlarla yeni bir bölüm ekleyip çevirin. Eksik kalan anahtarlar Türkçe görünür.
-3. İsterseniz `sistem_dili()` fonksiyonuna Windows dil kodunu ekleyin; kurulum sihirbazı (`Kurulum.cs`) ve `kur.ps1` / `kaldir.ps1` şimdilik yalnızca Türkçe ve İngilizce bilir.
+The **L** key in the round menu cycles through the languages.
 
-Yuvarlak menüde **L** tuşu dilleri sırayla değiştirir.
+## Adding a theme
 
-## Yeni bir tema eklemek
+Themes are in the `TANIMLAR` dictionary in `uygulama/secim.py`. The easiest way is to copy an existing theme and change its colours, fonts and title. Add the English title to `TEMA_METIN` in `dil.py`. You can also write a small `_amblem_...` drawing function and add it to `AMBLEMLER`.
 
-Temalar `uygulama/secim.py` içindeki `TANIMLAR` sözlüğündedir. Var olan bir temayı kopyalayıp renkleri, yazı tiplerini ve başlığı değiştirmek en kolay yoldur. İsterseniz `_amblem_...` biçiminde küçük bir çizim fonksiyonu yazıp `AMBLEMLER` sözlüğüne ekleyebilirsiniz.
+⚠️ **Copyright:** themes must use **original drawings only**. Don't add logos, character art or screenshots of games, shows, films or brands. Being inspired by the *mood* of something is fine; copying its artwork is not.
 
-⚠️ **Telif hakkı:** Temalar yalnızca **özgün çizimlerle** yapılmalıdır. Oyun, dizi, film ya da markaların logolarını, karakter görsellerini veya ekran görüntülerini depoya eklemeyin. Bir yapımın *havasından* esinlenmek sorun değildir; görselini kopyalamak sorundur.
+Check with the preview that the theme looks right with every slice count (2 to 9) and attach a screenshot to your pull request.
 
-Yeni temanın tüm dilim sayılarında (2'den 7'ye) düzgün göründüğünü önizlemeyle kontrol edin ve PR'a bir ekran görüntüsü ekleyin.
+## Changing the setup wizard
 
-## Kurulum sihirbazını değiştirmek
-
-Sihirbazın kaynağı `kurulum/sihirbaz/Kurulum.cs` dosyasıdır. Windows'ta hazır bulunan .NET Framework derleyicisiyle derlenir:
+The wizard source is `kurulum/sihirbaz/Kurulum.cs`. It's compiled with the .NET Framework compiler that ships with Windows:
 
 ```powershell
 kurulum\sihirbaz\derle.bat
 ```
 
-Çıktı, depo kökündeki `Kurulum.exe` dosyasıdır. Kaynakta değişiklik yaptıysanız exe'yi de yeniden derleyip PR'a ekleyin. Kurulumun asıl işi `kurulum/kur.ps1` ve `kurulum/kaldir.ps1` betiklerindedir.
+The output is `Kurulum.exe` in the repository root; rebuild it and include it in your pull request if you change the source. The actual install work is done by `kurulum/kur.ps1` and `kurulum/kaldir.ps1`.
 
-## Kod kuralları
+## Code rules
 
-- Kullanıcıya görünen metinleri koda doğrudan yazmayın; `dil.py`'ye **Türkçe ve İngilizce** ekleyip `_("anahtar")` ile kullanın. Değişken ve fonksiyon adları projenin geri kalanı gibi Türkçe.
-- Yönetici izni gerektiren hiçbir şey eklemeyin; her şey `HKCU` ve kullanıcı klasöründe kalmalı.
-- Dosyalar hiçbir zaman internete gönderilmemeli. Bir özellik bulut servisi gerektiriyorsa önce issue açıp tartışalım.
-- `kaldir.ps1` eklediğiniz her şeyi geri almalı (kayıt defteri, kısayol, dosya).
-- Python kodu için PEP 8'e yakın, satır uzunluğu ~110.
+- Never hard-code user-facing text: put it in `dil.py` in **Turkish and English** and use `_("key")`.
+- Nothing may need administrator rights; everything stays in `HKCU` and the user's folder.
+- Files must never be sent to the internet. If a feature needs a cloud service, open an issue to discuss it first.
+- `kaldir.ps1` must undo everything you add (registry, shortcuts, files).
+- Python: close to PEP 8, lines up to ~110 characters.
 
-## Pull Request kontrol listesi
+## Pull request checklist
 
-- [ ] Değişikliği kendi bilgisayarımda `kur.ps1` ile kurup gerçek dosyalarla denedim
-- [ ] Kaldırma (`Kurulum.exe` → Kaldır) eklediğim her şeyi temizliyor
-- [ ] README'yi (ve gerekiyorsa ekran görüntülerini) güncelledim
-- [ ] Telifli görsel ya da kişisel bilgi eklemedim
+- [ ] I installed my change with `kur.ps1` and tried it with real files
+- [ ] Uninstalling (`Kurulum.exe` → Uninstall) removes everything I added
+- [ ] New texts are in `dil.py` in both languages
+- [ ] I updated the READMEs (and screenshots if needed)
+- [ ] I didn't add copyrighted images or personal information
 
-## Davranış kuralları
+## Code of conduct
 
-Herkese saygılı ve yapıcı olun. Yeni başlayanların sorularına sabırla yanıt verin. Bu proje öğrenmek ve birlikte üretmek için var.
+Be respectful and constructive. Answer beginners' questions patiently. This project exists to learn and build together.
 
-Teşekkürler! 💛
+Thank you! 💛
