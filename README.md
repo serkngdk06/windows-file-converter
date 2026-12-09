@@ -82,7 +82,7 @@ The project is **open to everyone**. A new conversion, a new theme, a bug fix, a
 - Microsoft Office for Word / Excel / PowerPoint → PDF. Everything else works without Office.
 
 ### Steps
-1. Download `DosyaDonusturucu-x.y.z.zip` from [**Releases**](https://github.com/serkngdk06/windows-file-converter/releases/latest) (or **Code → Download ZIP** on this page).
+1. Download `windows-file-converter-x.y.z.zip` from [**Releases**](https://github.com/serkngdk06/windows-file-converter/releases/latest) (or **Code → Download ZIP** on this page).
 2. Right-click the ZIP and choose **Extract All**. Keep the folder somewhere permanent (e.g. Documents or Desktop); your theme pictures live there.
 3. Double-click **`Kurulum.exe`** in the folder. On the first page, pick **English** in the **Dil / Language** box.
 

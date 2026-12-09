@@ -82,7 +82,7 @@ Proje **geliştirilmeye açıktır**. Yeni bir dönüşüm, yeni bir tema, hata 
 - Word / Excel / PowerPoint → PDF dönüşümü için Microsoft Office. Diğer tüm işlemler Office olmadan çalışır.
 
 ### Adımlar
-1. [**Releases**](https://github.com/serkngdk06/windows-file-converter/releases/latest) sayfasından `DosyaDonusturucu-x.y.z.zip` dosyasını indirin (ya da bu sayfada **Code → Download ZIP**).
+1. [**Releases**](https://github.com/serkngdk06/windows-file-converter/releases/latest) sayfasından `windows-file-converter-x.y.z.zip` dosyasını indirin (ya da bu sayfada **Code → Download ZIP**).
 2. ZIP'e sağ tıklayıp **Tümünü ayıkla** deyin. Klasörü kalıcı bir yere koyun (ör. Belgeler ya da Masaüstü); tema resimleriniz bu klasörde durur.
 3. Klasördeki **`Kurulum.exe`**'ye çift tıklayın.
 
