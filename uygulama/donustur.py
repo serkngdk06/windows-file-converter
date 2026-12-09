@@ -103,6 +103,8 @@ ISLEMLER = [
     Islem("pdfjpg", "Sayfaları JPG yap", ".jpg", "BELGE", PDF),
     Islem("pdfsikistir", "PDF'i sıkıştır", "küçük .pdf", "BELGE", PDF),
     Islem("pdfbirlestir", "PDF'leri birleştir", "tek .pdf", "BELGE", PDF, toplu=True),
+    Islem("pdfsifrele", "PDF'e şifre koy", "şifreli .pdf", "BELGE", PDF),
+    Islem("pdfsifrekaldir", "PDF şifresini kaldır", "şifresiz .pdf", "BELGE", PDF),
     Islem("zip", "ZIP yap", "tek .zip", "ARŞİV", RESIM | VIDEO | SES | BELGE | PDF, toplu=True),
     Islem("zipac", "ZIP'i aç", "klasöre", "ARŞİV", ARSIV),
 ]
@@ -448,6 +450,35 @@ def yap_pdfbirlestir(dosyalar, a, ilerleme):
     return hedef
 
 
+def yap_pdfsifrele(p, a):
+    """PDF'i parola ile korur; dosyayı açmak için parola gerekir."""
+    import pymupdf as fitz
+    sifre = a.get("pdf_sifre") or ""
+    if not sifre:
+        raise RuntimeError(_("pdf_sifre_gerekli"))
+    hedef = benzersiz(p.with_name(p.stem + "_sifreli.pdf"))
+    with fitz.open(str(p)) as pdf:
+        if pdf.needs_pass:
+            raise RuntimeError(_("pdf_sifreli"))
+        pdf.save(str(hedef), encryption=fitz.PDF_ENCRYPT_AES_256,
+                 user_pw=sifre, owner_pw=sifre)
+    return hedef
+
+
+def yap_pdfsifrekaldir(p, a):
+    """PDF'in parola korumasını kaldırır; parola a'dan gelir."""
+    import pymupdf as fitz
+    sifre = a.get("pdf_sifre") or ""
+    hedef = benzersiz(p.with_name(p.stem + "_sifresiz.pdf"))
+    with fitz.open(str(p)) as pdf:
+        if not pdf.is_encrypted:
+            raise RuntimeError(_("pdf_sifresiz"))
+        if pdf.needs_pass and not pdf.authenticate(sifre):
+            raise RuntimeError(_("pdf_sifre_yanlis"))
+        pdf.save(str(hedef), encryption=fitz.PDF_ENCRYPT_NONE)
+    return hedef
+
+
 def yap_zip(dosyalar, a, ilerleme):
     import zipfile
     sirali = sorted(dosyalar, key=lambda d: d.name.lower())
@@ -510,14 +541,17 @@ def yap_zipac(p, a):
 YAPICILAR = {"jpg": yap_jpg, "png": yap_png, "arkaplan": yap_arkaplan, "kucult": yap_kucult,
              "exif": yap_exif, "mp3": yap_mp3, "gif": yap_gif, "mp4": yap_mp4,
              "belgepdf": yap_belgepdf, "pdfword": yap_pdfword, "pdfjpg": yap_pdfjpg,
-             "pdfsikistir": yap_pdfsikistir, "zipac": yap_zipac}
+             "pdfsikistir": yap_pdfsikistir, "pdfsifrele": yap_pdfsifrele,
+             "pdfsifrekaldir": yap_pdfsifrekaldir, "zipac": yap_zipac}
 TOPLU_YAPICILAR = {"pdf": yap_pdf, "pdfbirlestir": yap_pdfbirlestir, "zip": yap_zip}
 
 
 # ---------------------------------------------------------------- iş yürütücü
-def isle(islem, dosyalar, ek_kaynak=None, bildir=lambda *a: None):
+def isle(islem, dosyalar, ek_kaynak=None, bildir=lambda *a: None, ayar_ek=None):
     """Dosyaları işler. bildir(olay, veri) ile ilerleme yollar. (tamam, hatalar) döner."""
     a = ayarlar()
+    if ayar_ek:  # parola gibi yalnızca o an geçerli ek ayarlar (ayarlar.json'a yazılmaz)
+        a.update(ayar_ek)
     tanim = ISLEM[islem]
     dosyalar = [Path(d) for d in dosyalar]
     tamam, hatalar = [], []
@@ -584,6 +618,19 @@ def gunluge_yaz(islem, p):
 
 
 # ---------------------------------------------------------------- ilerleme penceresi
+def sifre_sor(islem, pencere):
+    """PDF parolasını sorar; iptal edilirse None döner."""
+    from tkinter import messagebox, simpledialog
+    soru = _("pdf_sifre_sor") if islem == "pdfsifrele" else _("pdf_sifre_gir")
+    while True:
+        sifre = simpledialog.askstring(_("uygulama"), soru, show="*", parent=pencere)
+        if sifre is None:  # iptal
+            return None
+        if sifre or islem != "pdfsifrele":
+            return sifre
+        messagebox.showwarning(_("uygulama"), _("pdf_sifre_gerekli"), parent=pencere)
+
+
 def pencereli_calistir(islem, dosyalar, ek_kaynak=None):
     import tkinter as tk
     from tkinter import ttk
@@ -602,6 +649,15 @@ def pencereli_calistir(islem, dosyalar, ek_kaynak=None):
             kok.iconbitmap(str(simge))
         except Exception:
             pass
+    ayar_ek = None
+    if islem in ("pdfsifrele", "pdfsifrekaldir"):
+        kok.withdraw()  # önce yalnızca parola penceresi görünsün
+        sifre = sifre_sor(islem, kok)
+        if sifre is None:  # kullanıcı iptal etti
+            kok.destroy()
+            return
+        ayar_ek = {"pdf_sifre": sifre}
+        kok.deiconify()
     G, Y = 460, 150
     kok.geometry(f"{G}x{Y}+{kok.winfo_screenwidth() - G - 30}+{kok.winfo_screenheight() - Y - 90}")
     stil = ttk.Style(kok)
@@ -622,7 +678,7 @@ def pencereli_calistir(islem, dosyalar, ek_kaynak=None):
 
     def is_parcacigi():
         try:
-            sonuc = isle(islem, dosyalar, ek_kaynak, lambda o, v: olaylar.put((o, v)))
+            sonuc = isle(islem, dosyalar, ek_kaynak, lambda o, v: olaylar.put((o, v)), ayar_ek)
         except Exception as e:
             sonuc = ([], [(Path("?"), str(e))])
             gunluge_yaz(islem, "?")
@@ -741,7 +797,16 @@ def main(argv):
         new_session(ayarlar()["arkaplan_modeli"])
         print(_("model_hazir"))
     elif len(argv) >= 3 and argv[0] == "dene" and argv[1] in ISLEM:  # pencere olmadan (test)
-        tamam, hatalar = isle(argv[1], argv[2:])
+        ayar_ek = None
+        if argv[1] in ("pdfsifrele", "pdfsifrekaldir"):
+            soru = _("pdf_sifre_sor") if argv[1] == "pdfsifrele" else _("pdf_sifre_gir")
+            if sys.stdin.isatty():
+                import getpass
+                sifre = getpass.getpass(soru + " ")
+            else:  # borudan da okunabilsin (otomatik denemeler)
+                sifre = sys.stdin.readline().rstrip("\r\n")
+            ayar_ek = {"pdf_sifre": sifre}
+        tamam, hatalar = isle(argv[1], argv[2:], ayar_ek=ayar_ek)
         for t in tamam:
             print("TAMAM", t)
         for p, h in hatalar:
