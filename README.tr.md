@@ -30,7 +30,7 @@
 ---
 
 <p align="center">
-  <img src="docs/ekran/menu.png" width="420" alt="Ctrl+Alt+D ile açılan yuvarlak menü">
+  <img src="docs/ekran/demo.gif" width="720" alt="Tanıtım: dosyaları seçin, Ctrl+Alt+D, yuvarlak menüden işlem seçin, tema ve dil değiştirin">
 </p>
 
 ## Bu proje nedir?

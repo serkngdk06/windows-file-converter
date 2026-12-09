@@ -30,7 +30,7 @@
 ---
 
 <p align="center">
-  <img src="docs/ekran/en/menu.png" width="420" alt="The round menu opened with Ctrl+Alt+D">
+  <img src="docs/ekran/demo.gif" width="720" alt="Demo: select files, press Ctrl+Alt+D, pick an action from the round menu, change theme and language">
 </p>
 
 ## What is this?
